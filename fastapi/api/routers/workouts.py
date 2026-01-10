@@ -40,4 +40,5 @@ def delete_workout(db: db_dependency, user: user_dependency, workout_Id: int):
     if db_workout:
         db.delete(db_workout)
         db.commit()
+    return db_workout
         

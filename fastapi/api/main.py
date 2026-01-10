@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import Base, engine
-from .routers import auth
+from .routers import auth, workouts, routines
 
 app = FastAPI()
 
@@ -19,3 +19,4 @@ def health_check():
     return 'health check complete'
 
 app.include_router(auth.router)
+app.include_router(workouts.router)
