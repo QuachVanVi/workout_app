@@ -1,20 +1,14 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Table
-from sqlalchemy.orm import relationship
-from .database import Base
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+app = FastAPI()
 
-workout_routine_association = Table(
-    'workout_routine', Base.metadata,
-    Column('workout_id', Integer, ForeignKey('workouts.id')),
-    Column('routine_id', Integer, ForeignKey('routines.id'))
-)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],)
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(Integer, primary_key=True, index=True)
-    username = Column(String, unique=True, index=True)
-    hashed_password = Column(String)
-
-class Workout(Base):
-    __tablename__ = "workouts"
-    id = Column(Integer, primary_key=True, index=True)
-    user_id = Column
+@app.get("/")
+def health_check():
+    return 'health check complete'
