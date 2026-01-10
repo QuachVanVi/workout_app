@@ -1,9 +1,10 @@
 "use client"
+
 import { useContext, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import AuthContext from "../context/AuthContext";
 
-const ProtectedRouter = ({ children }) => {
+const ProtectedRoute = ({ children }) => {
     const {user} = useContext(AuthContext);
     const router = useRouter();
 
@@ -17,4 +18,4 @@ const ProtectedRouter = ({ children }) => {
 
 };
 
-export default ProtectedRouter
+export default ProtectedRoute
